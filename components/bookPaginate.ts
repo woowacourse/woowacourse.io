@@ -5,7 +5,8 @@
  * 실제 쪽과 같은 크기·글꼴의 빈 쪽(sandbox 안)에 블록을 하나씩 채워 보며 넘치는지 잰다.
  * - 문단은 넘치면 띄어쓰기 자리에서 둘로 나눈다. 앞 조각이 두 줄이 안 되면 통째로 다음 쪽으로 보낸다
  * - 절 제목(h2)·소절 제목(h3)은 쪽 끝에 홀로 남지 않게 다음 블록과 함께 넘긴다
- * - 그림·인용·목록 같은 블록은 나누지 않는다. 그림은 쪽 높이의 60% 안으로 줄인다
+ * - 목록은 넘치면 항목 사이에서 둘로 나눈다
+ * - 그림·인용 같은 블록은 나누지 않는다. 그림은 쪽 높이의 60% 안으로 줄인다
  * - 장의 첫 쪽은 장 표제지(.book-sample-opener). 양면이면 장마다 쪽 수를 짝수로 맞춰(끝에 빈 쪽) 다음 장이 왼쪽 쪽에서 시작한다
  * - 장 끝 인사(.book-sample-end, '미리 읽기는 여기까지')는 마지막 장에만 남긴다
  */
@@ -128,6 +129,32 @@ export function paginate({ sheets, sandbox, spread }: Options): Paginated {
     return tail
   }
 
+  // 목록을 지금 쪽에 들어가는 항목까지만 남기고 나머지 항목을 새 목록으로 돌려준다. 한 항목도 안 들어가면 null
+  const splitList = (list: HTMLElement): HTMLElement | null => {
+    const items = Array.from(list.children)
+    const head = list.cloneNode(false) as HTMLElement
+    body.append(head)
+    let kept = 0
+    for (const item of items) {
+      head.append(item)
+      if (!fits()) {
+        item.remove()
+        break
+      }
+      kept++
+    }
+    if (kept === 0 || kept === items.length) {
+      head.remove()
+      items.forEach((item) => list.append(item))
+      return null
+    }
+    const tail = list.cloneNode(false) as HTMLElement
+    items.slice(kept).forEach((item) => tail.append(item))
+    // 번호 목록은 이어지는 번호부터
+    if (list.tagName === 'OL') tail.setAttribute('start', String(Number(list.getAttribute('start') || 1) + kept))
+    return tail
+  }
+
   const fill = (block: Element) => {
     let node: HTMLElement | null = cleanClone(block)
     while (node) {
@@ -144,13 +171,11 @@ export function paginate({ sheets, sandbox, spread }: Options): Paginated {
         node = null
         continue
       }
-      if (isSplittable(node)) {
-        const tail = splitParagraph(node)
-        if (tail) {
-          body = makePage()
-          node = tail
-          continue
-        }
+      const tail: HTMLElement | null = isSplittable(node) ? splitParagraph(node) : /^[UO]L$/.test(node.tagName) ? splitList(node) : null
+      if (tail) {
+        body = makePage()
+        node = tail
+        continue
       }
       nextPage()
     }
