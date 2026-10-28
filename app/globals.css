@@ -1129,6 +1129,17 @@ html:has(.book-sample) {
   color: #a39d90;
 }
 
+/* 장 끝 참고 문헌 — 본문보다 작게, 상자 없이 */
+:is(.book-sample-page, .bs-body) ul.book-sample-refs {
+  padding: 0 0 0 1.2em !important;
+  background: none;
+  font-size: 0.86em;
+}
+:is(.book-sample-page, .bs-body) ul.book-sample-refs li {
+  margin-bottom: 0.6em !important;
+  line-height: 1.65 !important;
+}
+
 /* 장 안에서 독자에게 직접 던지는 질문 하나 */
 :is(.book-sample-page, .bs-body) .book-sample-ask {
   margin: 2em 0 !important;
