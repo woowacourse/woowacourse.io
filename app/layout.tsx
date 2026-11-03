@@ -4,6 +4,7 @@ import { getPageMap } from 'nextra/page-map'
 import Link from 'next/link'
 import recruiting from '../content/recruiting'
 import { MobileBannerOffset } from '../components/MobileBannerOffset'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_OPEN_GRAPH, SITE_TWITTER } from './site-meta'
 import 'nextra-theme-docs/style.css'
 import './folio-tokens.css'
 import './globals.css'
@@ -12,21 +13,13 @@ export const metadata = {
   // 공유 미리보기(og)·canonical 의 절대 주소 기준
   metadataBase: new URL('https://woowacourse.io'),
   title: {
-    default: '우아한테크코스',
-    template: '%s | 우아한테크코스'
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`
   },
-  description: '우아한테크코스의 소개와 교육 과정, 지원 안내, 공지사항을 담은 공식 홈페이지',
-  // 링크 공유 미리보기(슬랙·카카오톡 등). 이미지는 1200x630, 모든 페이지가 같은 이미지를 쓴다
-  openGraph: {
-    type: 'website',
-    siteName: '우아한테크코스',
-    locale: 'ko_KR',
-    images: [{ url: '/images/og-v2.png', width: 1200, height: 630, alt: '우아한테크코스' }]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/images/og-v2.png']
-  }
+  description: SITE_DESCRIPTION,
+  // 링크 공유 미리보기(슬랙·카카오톡 등). 값은 app/site-meta.ts
+  openGraph: SITE_OPEN_GRAPH,
+  twitter: SITE_TWITTER
 }
 
 const logo = (
