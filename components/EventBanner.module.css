@@ -121,8 +121,8 @@
   mix-blend-mode: multiply; /* 흰 바탕을 포스터에 녹인다 */
 }
 
-/* 모바일: 행성이를 글 위 가운데에 온전히 세우고, 글도 가운데 정렬해 한 축에 맞춘다
-   (글만 왼쪽에 붙으면 가운데 행성이, 가로 전체 버튼과 어긋나 오른쪽이 비어 보인다) */
+/* 모바일: 행성이와 제목은 가운데, 일시·장소·마감은 가로를 꽉 채운 흰 칸, 버튼도 가로 전체.
+   (글만 왼쪽에 두면 오른쪽이 비어 보이고, 정보까지 가운데로 쌓으면 떠 보인다) */
 @media (max-width: 768px) {
   .banner {
     flex-direction: column;
@@ -146,20 +146,30 @@
     font-size: var(--fl-text-3xl);
   }
 
+  /* 일시·장소·마감은 흰 칸 하나로 묶고 칸 안에서는 왼쪽 정렬(가운데 정렬로 쌓으면 정보가 떠 보인다) */
   .details {
-    gap: var(--fl-space-5);
+    gap: 0;
+    padding: var(--fl-space-2) var(--fl-space-6);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #f7cdb6;
+    text-align: left;
   }
 
   .detail {
     flex-direction: column;
-    align-items: center;
     gap: var(--fl-space-1);
+    padding: var(--fl-space-5) 0;
     font-size: var(--fl-text-md);
+  }
+
+  .detail + .detail {
+    border-top: 1px solid #f7dccd;
   }
 
   .detail dt {
     min-width: 0;
-    justify-content: center;
+    font-size: var(--fl-text-sm);
   }
 
   .cta {
