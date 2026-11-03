@@ -37,13 +37,13 @@ export const crewThemes: CrewTheme[] = [
   },
   {
     key: 'soft',
-    label: '소프트스킬·협업',
+    label: '소프트스킬과 협업',
     count: 199,
     quote: `다른 사람의 의견을 먼저 들어보는 성격을 가지게 된 것 같아 너무 좋았습니다.`,
   },
   {
     key: 'project',
-    label: '실전 프로젝트·미션',
+    label: '실전 프로젝트와 미션',
     count: 138,
     quote: `기획부터 개발과 배포까지, 프로젝트의 한 사이클을 경험할 수 있었습니다.`,
   },
@@ -61,19 +61,19 @@ export const crewThemes: CrewTheme[] = [
   },
   {
     key: 'coach',
-    label: '코치·원온원',
+    label: '코치와 원온원',
     count: 84,
     quote: `코치분들이 결론을 내주시지 않고 질문을 통해 제 머릿속을 구체화해주신 게 너무 좋았습니다.`,
   },
   {
     key: 'focus',
-    label: '몰입·집중',
+    label: '몰입과 집중',
     count: 75,
     quote: `개발 공부에만 온전히 집중할 수 있는 환경이 좋았습니다.`,
   },
   {
     key: 'confidence',
-    label: '자신감·정체성',
+    label: '자신감과 정체성',
     count: 50,
     quote: `개발자를 동경하는 사람에서, 개발자가 될 수 있었습니다.`,
   },

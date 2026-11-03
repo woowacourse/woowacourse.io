@@ -244,7 +244,7 @@ export function CrewVoiceMap({ bleed = false }: { bleed?: boolean }) {
         <figure className={styles.cap} aria-live="polite">
           <p className={styles.quote}>{active.quote}</p>
           <figcaption className={styles.meta}>
-            {active.label} · 비슷한 메시지 {active.count}건
+            {active.label}에 대한 비슷한 메시지 {active.count}건
           </figcaption>
         </figure>
       )}

@@ -123,7 +123,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </a>
                 </nav>
                 <span className="site-footer-copy">
-                  © {new Date().getFullYear()} 우아한테크코스 · 우아한형제들 테크교육개발팀
+                  © {new Date().getFullYear()} 우아한테크코스 (우아한형제들 테크교육개발팀)
                 </span>
               </div>
             </Footer>

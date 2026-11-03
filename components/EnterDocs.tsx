@@ -24,7 +24,7 @@ const DOORS = [
   {
     pose: '행성이-커피',
     title: '문의',
-    desc: '카카오톡·이메일·캠퍼스 위치',
+    desc: '카카오톡, 이메일, 캠퍼스 위치',
     href: '/contact'
   }
 ]

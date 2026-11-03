@@ -35,7 +35,7 @@ export function CrewGrowth() {
           {GROWTH_ARC.map((s) => (
             <div key={s.level} className={styles.col}>
               <span className={styles.lv}>
-                {s.level} · {s.stage}
+                {s.level} {s.stage}
               </span>
               <span className={styles.gl}>{s.glance}</span>
             </div>
@@ -52,7 +52,7 @@ export function CrewGrowth() {
             </span>
             <span className={styles.spineText}>
               <span className={styles.lv}>
-                {s.level} · {s.stage}
+                {s.level} {s.stage}
               </span>
               <span className={styles.gl}>{s.glance}</span>
             </span>
