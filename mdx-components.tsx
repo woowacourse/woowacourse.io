@@ -29,6 +29,8 @@ import { RecruitingSchedule } from './components/RecruitingSchedule'
 import { NoticeList } from './components/NoticeList'
 import { NoticeMeta } from './components/NoticeMeta'
 import { PlanetNote } from './components/PlanetNote'
+import { EventBanner } from './components/EventBanner'
+import { StatGrid } from './components/StatGrid'
 import { PageCover } from './components/PageCover'
 import { Embed } from './components/Embed'
 import { YouTubeLightbox } from './components/YouTubeLightbox'
@@ -74,6 +76,8 @@ export function useMDXComponents(components?: Record<string, React.FC>) {
     NoticeList,
     NoticeMeta,
     PlanetNote,
+    EventBanner,
+    StatGrid,
     PageCover,
     Embed,
     YouTubeLightbox,

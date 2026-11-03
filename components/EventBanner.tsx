@@ -1,0 +1,66 @@
+import type { ReactNode } from 'react'
+import styles from './EventBanner.module.css'
+
+interface EventDetail {
+  icon: string
+  label: string
+  value: string
+}
+
+interface EventBannerProps {
+  /** 배너 왼쪽 위 작은 라벨 (예: RECRUITING DAY 2026) */
+  eyebrow: string
+  /** 큰 제목. 줄을 나누려면 <br /> */
+  title: ReactNode
+  /** 일시·장소·마감처럼 한눈에 봐야 할 사실 */
+  details: EventDetail[]
+  /** 신청 버튼. 외부 주소면 새 탭으로 연다 */
+  cta?: { label: string; href: string }
+  /** public/images/characters/ 아래 파일 이름. 기본은 유일한 컬러 키비주얼 */
+  image?: string
+}
+
+/** 행사 공지 머리 배너 — 공지 본문 맨 위에서 일시·장소·신청을 한 번에 보여 준다 */
+export function EventBanner({
+  eyebrow,
+  title,
+  details,
+  cta,
+  image = '행성이-대표-주황.png',
+}: EventBannerProps) {
+  const external = cta?.href.startsWith('http')
+
+  return (
+    <section className={styles.banner} aria-label={eyebrow}>
+      <div className={styles.text}>
+        <span className={styles.eyebrow}>{eyebrow}</span>
+        <div className={styles.title}>{title}</div>
+
+        <dl className={styles.details}>
+          {details.map((d) => (
+            <div key={d.label} className={styles.detail}>
+              <dt>
+                <span aria-hidden="true">{d.icon}</span> {d.label}
+              </dt>
+              <dd>{d.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {cta && (
+          <a
+            className={styles.cta}
+            href={cta.href}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {cta.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.art} src={`/images/characters/${image}`} alt="" />
+    </section>
+  )
+}

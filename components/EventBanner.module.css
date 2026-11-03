@@ -1,0 +1,152 @@
+/* 행사 공지 배너 — 행성이 주황 키비주얼(#ea5413)에 맞춘 복숭아빛 포스터.
+   키비주얼 PNG가 흰 바탕이라 multiply로 녹이려면 바탕이 밝아야 한다.
+   그래서 다크 모드에서도 같은 밝은 포스터로 둔다(색을 토큰 대신 고정값으로) */
+.banner {
+  --eb-orange: #ea5413;
+  --eb-orange-deep: #c2410c;
+  --eb-ink: #3a1d0e;
+  --eb-ink-soft: #7a4a33;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--fl-space-8);
+  margin: var(--fl-space-8) 0 var(--fl-space-10);
+  padding: var(--fl-space-10) var(--fl-space-10);
+  overflow: hidden;
+  border-radius: var(--fl-radius-xl);
+  background:
+    radial-gradient(circle at 88% 20%, #ffe3d3 0, transparent 55%),
+    linear-gradient(135deg, #fff6f0 0%, #fde6d8 100%);
+  border: 1px solid #f7cdb6;
+  color: var(--eb-ink);
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: var(--fl-space-2) var(--fl-space-5);
+  border-radius: var(--fl-radius-full);
+  background: var(--eb-orange);
+  color: #fff;
+  font-size: var(--fl-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: var(--fl-space-6) 0 var(--fl-space-8);
+  font-size: var(--fl-text-4xl);
+  font-weight: 800;
+  line-height: var(--fl-leading-tight);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.title strong {
+  color: var(--eb-orange);
+  font-weight: 800;
+}
+
+.details {
+  display: grid;
+  gap: var(--fl-space-4);
+  margin: 0 0 var(--fl-space-8);
+}
+
+.detail {
+  display: flex;
+  gap: var(--fl-space-5);
+  align-items: baseline;
+  font-size: var(--fl-text-lg);
+  line-height: var(--fl-leading-snug);
+}
+
+.detail dt {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: var(--fl-space-3);
+  min-width: 6.5em;
+  color: var(--eb-ink-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.detail dd {
+  margin: 0;
+  font-weight: 700;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fl-space-4);
+  min-height: 48px;
+  padding: 0 var(--fl-space-8);
+  border-radius: var(--fl-radius-full);
+  background: var(--eb-orange);
+  color: #fff !important;
+  font-size: var(--fl-text-lg);
+  font-weight: 700;
+  text-decoration: none !important; /* Nextra article a:hover 밑줄 차단 */
+  box-shadow: 0 6px 16px rgba(234, 84, 19, 0.28);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.cta:hover {
+  background: var(--eb-orange-deep);
+}
+
+.cta:active {
+  transform: translateY(1px);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--eb-ink);
+  outline-offset: 3px;
+}
+
+.art {
+  flex: 0 0 auto;
+  width: 200px;
+  height: auto;
+  mix-blend-mode: multiply; /* 흰 바탕을 포스터에 녹인다 */
+}
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--fl-space-5);
+    padding: var(--fl-space-8) var(--fl-space-7);
+  }
+
+  .art {
+    width: 150px;
+    align-self: flex-end;
+    margin-bottom: calc(-1 * var(--fl-space-6));
+  }
+
+  .title {
+    font-size: var(--fl-text-3xl);
+  }
+
+  .detail {
+    flex-direction: column;
+    gap: var(--fl-space-1);
+    font-size: var(--fl-text-md);
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
