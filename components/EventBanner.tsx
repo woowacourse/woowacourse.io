@@ -8,8 +8,8 @@ interface EventDetail {
 }
 
 interface EventBannerProps {
-  /** 배너 왼쪽 위 작은 라벨 (예: RECRUITING DAY 2026) */
-  eyebrow: string
+  /** 제목 위 작은 라벨 (선택). 공지 배너에는 보통 넣지 않는다 */
+  eyebrow?: string
   /** 큰 제목. 줄을 나누려면 <br /> */
   title: ReactNode
   /** 일시·장소·마감처럼 한눈에 봐야 할 사실 */
@@ -31,9 +31,9 @@ export function EventBanner({
   const external = cta?.href.startsWith('http')
 
   return (
-    <section className={styles.banner} aria-label={eyebrow}>
+    <section className={styles.banner} aria-label="행사 안내">
       <div className={styles.text}>
-        <span className={styles.eyebrow}>{eyebrow}</span>
+        {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
         <div className={styles.title}>{title}</div>
 
         <dl className={styles.details}>

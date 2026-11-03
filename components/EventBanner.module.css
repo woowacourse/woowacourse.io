@@ -31,6 +31,7 @@
 
 .eyebrow {
   display: inline-block;
+  margin-bottom: var(--fl-space-6);
   padding: var(--fl-space-2) var(--fl-space-5);
   border-radius: var(--fl-radius-full);
   background: var(--eb-orange);
@@ -41,7 +42,7 @@
 }
 
 .title {
-  margin: var(--fl-space-6) 0 var(--fl-space-8);
+  margin: 0 0 var(--fl-space-8);
   font-size: var(--fl-text-4xl);
   font-weight: 800;
   line-height: var(--fl-leading-tight);
