@@ -1,0 +1,42 @@
+/* Nextra 페이지 넘김(지원 페이지 맨 아래)과 같은 값: 위 구분선, 회색 굵은 글자, 꺾쇠, 밑줄 없음 */
+.wrap {
+  display: flex;
+  margin: var(--fl-space-11) 0 var(--fl-space-9);
+  padding-top: var(--fl-space-9);
+  border-top: 1px solid var(--fl-border);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding: var(--fl-space-6) var(--fl-space-6) var(--fl-space-6) 0;
+  color: rgb(75, 85, 99) !important; /* Nextra x:text-gray-600 */
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: none !important; /* Nextra article a:hover 밑줄 차단 */
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: rgb(31, 41, 55) !important; /* x:hover:text-gray-800 */
+}
+
+.link svg {
+  flex: none;
+}
+
+:global(.dark) .link {
+  color: rgb(156, 163, 175) !important; /* x:dark:text-gray-400 */
+}
+
+:global(.dark) .link:hover {
+  color: rgb(229, 231, 235) !important; /* x:dark:hover:text-gray-200 */
+}
+
+@media (max-width: 767px) {
+  .link {
+    font-size: 1rem; /* Nextra 는 md 미만에서 text-base */
+  }
+}

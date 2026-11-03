@@ -31,6 +31,7 @@ import { NoticeMeta } from './components/NoticeMeta'
 import { PlanetNote } from './components/PlanetNote'
 import { EventBanner } from './components/EventBanner'
 import { StatGrid } from './components/StatGrid'
+import { NoticeBack } from './components/NoticeBack'
 import { PageCover } from './components/PageCover'
 import { Embed } from './components/Embed'
 import { YouTubeLightbox } from './components/YouTubeLightbox'
@@ -78,6 +79,7 @@ export function useMDXComponents(components?: Record<string, React.FC>) {
     PlanetNote,
     EventBanner,
     StatGrid,
+    NoticeBack,
     PageCover,
     Embed,
     YouTubeLightbox,
