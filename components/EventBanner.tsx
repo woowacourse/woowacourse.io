@@ -54,7 +54,6 @@ export function EventBanner({
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             {cta.label}
-            <span aria-hidden="true">→</span>
           </a>
         )}
       </div>
