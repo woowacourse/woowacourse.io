@@ -52,22 +52,6 @@
   color: var(--fl-text-secondary);
 }
 
-.bar {
-  display: block;
-  height: 6px;
-  margin-top: var(--fl-space-5);
-  border-radius: var(--fl-radius-full);
-  background: var(--fl-surface-3);
-  overflow: hidden;
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--fl-chart-orange);
-}
-
 .total {
   margin-top: var(--fl-space-5);
   text-align: right;
@@ -90,9 +74,7 @@
   .tile {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    grid-template-areas:
-      'icon label value'
-      'bar bar bar';
+    grid-template-areas: 'icon label value';
     align-items: center;
     column-gap: var(--fl-space-5);
     padding: var(--fl-space-6);
@@ -101,5 +83,4 @@
   .icon { grid-area: icon; }
   .label { grid-area: label; margin-top: 0; }
   .value { grid-area: value; font-size: var(--fl-text-3xl); }
-  .bar { grid-area: bar; margin-top: var(--fl-space-4); }
 }

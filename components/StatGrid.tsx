@@ -13,9 +13,9 @@ interface StatGridProps {
   totalLabel?: string
 }
 
-/** 숫자 카드 묶음 — 트랙별 인원처럼 크기를 견줘 보는 숫자에 쓴다. 막대는 가장 큰 값 기준 비율 */
+/** 숫자 카드 묶음 — 트랙별 인원처럼 나란히 보는 숫자에 쓴다.
+ *  진행 막대는 두지 않는다: 인원수에 막대를 붙이면 덜 찬 칸이 빈자리(결석)처럼 읽힌다 */
 export function StatGrid({ items, totalLabel }: StatGridProps) {
-  const max = Math.max(...items.map((s) => s.value))
   const total = items.reduce((sum, s) => sum + s.value, 0)
   const unit = items[0]?.unit ?? ''
 
@@ -31,9 +31,6 @@ export function StatGrid({ items, totalLabel }: StatGridProps) {
             <span className={styles.value}>
               {s.value}
               {s.unit && <span className={styles.unit}>{s.unit}</span>}
-            </span>
-            <span className={styles.bar} aria-hidden="true">
-              <span style={{ width: `${(s.value / max) * 100}%` }} />
             </span>
           </li>
         ))}
