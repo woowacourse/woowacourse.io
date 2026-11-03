@@ -30,7 +30,6 @@ import { NoticeList } from './components/NoticeList'
 import { NoticeMeta } from './components/NoticeMeta'
 import { PlanetNote } from './components/PlanetNote'
 import { EventBanner } from './components/EventBanner'
-import { StatGrid } from './components/StatGrid'
 import { NoticeBack } from './components/NoticeBack'
 import { PageCover } from './components/PageCover'
 import { Embed } from './components/Embed'
@@ -78,7 +77,6 @@ export function useMDXComponents(components?: Record<string, React.FC>) {
     NoticeMeta,
     PlanetNote,
     EventBanner,
-    StatGrid,
     NoticeBack,
     PageCover,
     Embed,
