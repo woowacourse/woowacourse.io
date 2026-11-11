@@ -15,7 +15,7 @@ export interface Notice {
 
 // 최신 항목을 맨 위에. 새 공지는 content/notice/{slug}.mdx 를 만들고 여기에 한 줄 추가합니다.
 const notices: Notice[] = [
-  { date: '2026-11-03', title: '우아한테크코스 2026 리크루팅데이 참여 기업 모집', category: '이벤트', slug: '2026-11-03-recruiting-day-2026', description: '11월 27일 (금) 판교 오피스에서 우테코 8기 교육생과 만나는 리크루팅데이에 참여할 기업을 모집합니다. 신청은 11월 10일 (화) 자정까지입니다.' },
+  { date: '2026-11-03', title: '우아한테크코스 2026 리크루팅데이 참여 기업 모집', category: '이벤트', slug: '2026-11-03-recruiting-day-2026', description: '11월 27일 (금) 판교 오피스에서 우테코 8기 교육생과 만나는 리크루팅데이에 참여할 기업을 모집합니다. 신청은 11월 13일 (금) 자정까지입니다.' },
   { date: '2026-10-23', title: '우아한테크코스 9기 선발 안내 공개 일정', category: '공지', slug: '2026-10-23-9th-recruiting-announcement', description: '9기 선발 안내는 2026년 11월 중 이 홈페이지에서 공개합니다.' },
   { date: '2026-09-14', title: '개인정보처리방침 개정 안내 (2026년 9월 14일 시행)', category: '개인정보', slug: '2026-09-14-privacy-policy', legacyId: '3d8b51bb-5ed4-80e4-ab59-c9a5539a84d1' },
   { date: '2026-02-11', title: '개인정보처리방침 개정 안내 (2026년 2월 19일 시행)', category: '개인정보', slug: '2026-02-11-privacy-policy', legacyId: '302b51bb-5ed4-8095-a003-d6d931b8e515' },
