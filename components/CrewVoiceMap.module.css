@@ -417,6 +417,9 @@
   .star.nudgeRight .lab {
     transform: translateX(calc(-50% + 12px));
   }
+  .star.nudgeLeft .lab {
+    transform: translateX(calc(-50% - 12px));
+  }
   .pole .lab {
     font-size: 0.8rem;
   }
