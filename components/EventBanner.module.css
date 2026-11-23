@@ -114,6 +114,22 @@
   outline-offset: 3px;
 }
 
+/* 신청 마감 — 버튼 자리에 같은 크기로 두되 눌리지 않는 것이 보이게 테두리만 */
+.closed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0;
+  padding: 0.82rem 1.6rem;
+  border-radius: 10px;
+  border: 1px dashed #e8a98a;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--eb-ink-soft);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .art {
   flex: 0 0 auto;
   width: 200px;
@@ -172,7 +188,8 @@
     font-size: var(--fl-text-sm);
   }
 
-  .cta {
+  .cta,
+  .closed {
     width: 100%;
   }
 }
