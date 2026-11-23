@@ -319,3 +319,35 @@
     padding-bottom: 0;
   }
 }
+
+/* 제목 위 그림(art) — 손그림 별 자리에 놓인다. 광원(.starGlow)은 그림 뒤에서 그대로 빛난다 */
+.innerArt {
+  padding-top: 0;
+}
+
+.innerArt .starGlow {
+  top: 7rem;
+}
+
+.art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(170px, 22vw, 240px);
+  height: auto;
+  margin: 0 auto 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .art {
+    width: 150px;
+    margin-bottom: 1rem;
+  }
+}
+
+/* 제목이 여러 줄로 꺾이는 폭에서 밑줄(bottom:-0.28em)이 다음 줄 글자에 닿지 않게 행간을 연다 */
+@media (max-width: 640px) {
+  .innerArt .title {
+    line-height: 1.3;
+  }
+}

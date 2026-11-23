@@ -23,6 +23,8 @@ interface HeroProps {
   underline?: string
   /** 레이아웃 — center(기본 가운데 정렬) | split(좌측 2단: 제목 왼쪽 / 설명 오른쪽) */
   align?: 'center' | 'split'
+  /** 제목 위 그림 (center 레이아웃 전용) — 주면 손그림 별 대신 이 그림을 초점으로 둔다 */
+  art?: { src: string; alt?: string }
 }
 
 /** 제목에서 underline 키워드만 손그림 밑줄로 감싼다 */
@@ -39,7 +41,7 @@ function renderTitle(title: string, underline?: string): ReactNode {
   )
 }
 
-export function Hero({ title, eyebrow, description, cta, secondaryCta, underline, align = 'center' }: HeroProps) {
+export function Hero({ title, eyebrow, description, cta, secondaryCta, underline, align = 'center', art }: HeroProps) {
   const titleNode = renderTitle(title, underline)
   const ctaNode = (cta || secondaryCta) && (
     <div className={styles.actions}>
@@ -81,9 +83,14 @@ export function Hero({ title, eyebrow, description, cta, secondaryCta, underline
 
   return (
     <div className={styles.hero} data-landing-hero>
-      <div className={styles.inner}>
+      <div className={art ? `${styles.inner} ${styles.innerArt}` : styles.inner}>
         <div className={styles.starGlow} aria-hidden="true" />
-        <StarMark />
+        {art ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={styles.art} src={art.src} alt={art.alt ?? ''} />
+        ) : (
+          <StarMark />
+        )}
         {eyebrow && (
           <span className={styles.eyebrowReveal}>
             <Eyebrow>{eyebrow}</Eyebrow>
