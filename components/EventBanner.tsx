@@ -29,7 +29,7 @@ export function EventBanner({
   details,
   cta,
   closed,
-  image = '행성이-대표-주황.png',
+  image = '행성이-대표-주황-480.png', // 배너에선 최대 220px로 보여 원본(5611px, 425KB) 대신 480px 사본
 }: EventBannerProps) {
   const external = cta?.href.startsWith('http')
 
