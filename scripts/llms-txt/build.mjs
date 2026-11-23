@@ -16,7 +16,8 @@ function parseMdx(raw) {
     }
   }
   const h1Match = body.match(/^#\s+(.+)$/m)
-  const title = h1Match ? h1Match[1].trim() : null
+  // 상세 페이지 # 제목 앞 이모지(🤝 등)는 목록에 넣지 않는다 — 공지 목록(notices.ts) 제목과 맞춘다
+  const title = h1Match ? h1Match[1].trim().replace(/^(?:\p{Extended_Pictographic}[️‍]*)+\s*/u, '') : null
   return { frontmatter, body, title }
 }
 
