@@ -34,11 +34,20 @@ function maskNonProse(text) {
   let inFence = false;
   let inFrontmatter = false;
   let inIgnore = false;
+  let inComment = false;
   return lines.map((l, i) => {
     // 의도 예외 블록: {/* tone-lint:ignore-start */} ~ {/* tone-lint:ignore-end */}
     if (/tone-lint:ignore-start/.test(l)) { inIgnore = true; return ''; }
     if (/tone-lint:ignore-end/.test(l)) { inIgnore = false; return ''; }
     if (inIgnore) return '';
+    // MDX 주석 {/* ... */} 은 화면에 안 나오는 작업 메모라 제외(여러 줄 주석 포함)
+    if (inComment) {
+      if (!l.includes('*/}')) return '';
+      inComment = false;
+      l = l.slice(l.indexOf('*/}') + 3);
+    }
+    l = l.replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ');
+    if (l.includes('{/*')) { inComment = true; l = l.slice(0, l.indexOf('{/*')); }
     if (i === 0 && /^---\s*$/.test(l)) { inFrontmatter = true; return ''; }
     if (inFrontmatter) { if (/^---\s*$/.test(l)) inFrontmatter = false; return ''; }
     if (/^\s*```/.test(l)) { inFence = !inFence; return ''; }
@@ -68,6 +77,8 @@ function findEndings(line, isHeading) {
   // 해요체: 문장 끝 'X요'
   for (const m of line.matchAll(new RegExp(`([가-힣]{2,}요)(?=${SENT_END}|$)`, 'g'))) {
     if (/(중요|필요|개요|내용|상호|용도|효용|범위|이유|자유|비유|여유|소요|수요|공유|소유|점유|보유|함유|고유|주요)$/.test(m[1])) continue;
+    // 부탁 '~해 주세요'는 홈페이지 글 규칙이 허용하는 합니다체의 짝(홈페이지글쓰기 스킬 문장 규칙 1)
+    if (/주세요$/.test(m[1])) continue;
     hits.push({ kind: '해요체', text: m[1] });
   }
   return hits;
@@ -87,7 +98,8 @@ for (const abs of files) {
   const raw = fs.readFileSync(abs, 'utf8');
   const rawLines = raw.split('\n');
   maskNonProse(raw).forEach((line, idx) => {
-    const isHeading = /^\s*#/.test(rawLines[idx]);
+    // 제목과, 도서 목차의 장 제목('- 6장. ~훈련이다')은 문장이 아니라 이름이라 제외
+    const isHeading = /^\s*#/.test(rawLines[idx]) || /^\s*-\s*\d+장\.\s/.test(rawLines[idx]);
     const hits = findEndings(line, isHeading);
     if (!hits.length) return;
     const quoted = looksQuoted(rawLines[idx]);
