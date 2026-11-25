@@ -41,7 +41,7 @@ const recruiting: Recruiting = {
   status: '모집예정',
   preparingNote: [
     '우테코는 지금 AI 시대에 맞는 교육 과정을 새로 만들고 있습니다.',
-    '9기 입학 설명회는 2027년 1월 8일 (금)에 열리고, 교육은 2027년 5월에 시작합니다. 자세한 선발 일정과 지원 방법은 입학 설명회에 맞춰 이 홈페이지에서 공개합니다.'
+    '9기 입학 설명회는 2027년 1월 8일 (금)에 열리고, 교육은 2027년 5월에 시작할 예정입니다. 자세한 선발 일정과 지원 방법은 입학 설명회에 맞춰 이 홈페이지에서 공개합니다.'
   ],
   applyUrl: 'https://apply.techcourse.co.kr/recruits',
   previousInfoSession: {
