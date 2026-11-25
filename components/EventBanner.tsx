@@ -18,7 +18,7 @@ interface EventBannerProps {
   cta?: { label: string; href: string }
   /** 신청이 끝났을 때 버튼 자리에 보여 줄 문구. 있으면 cta 대신 이 문구를 버튼 모양 없이 보여 준다 */
   closed?: string
-  /** public/images/characters/ 아래 파일 이름. 기본은 유일한 컬러 키비주얼 */
+  /** public/images/characters/ 아래 파일 이름. '/'로 시작하면 그 경로를 그대로 쓴다(예: '/images/hero/…'). 기본은 유일한 컬러 키비주얼 */
   image?: string
 }
 
@@ -64,7 +64,7 @@ export function EventBanner({
       </div>
 
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.art} src={`/images/characters/${image}`} alt="" />
+      <img className={styles.art} src={image.startsWith('/') ? image : `/images/characters/${image}`} alt="" />
     </section>
   )
 }
