@@ -39,11 +39,9 @@ const recruiting: Recruiting = {
   cohort: '9기',
   year: 2027,
   status: '모집예정',
-  announcement: '우아한테크코스 9기 선발 안내는 11월 중 공개합니다.',
-  announcementHref: '/notice/2026-10-23-9th-recruiting-announcement',
   preparingNote: [
     '우테코는 지금 AI 시대에 맞는 교육 과정을 새로 만들고 있습니다.',
-    '바뀌는 과정과 9기 선발 안내는 2026년 11월 중에 이 홈페이지에서 발표합니다.'
+    '9기 입학 설명회는 2027년 1월 8일 (금)에 열리고, 교육은 2027년 5월에 시작합니다. 자세한 선발 일정과 지원 방법은 입학 설명회에 맞춰 이 홈페이지에서 공개합니다.'
   ],
   applyUrl: 'https://apply.techcourse.co.kr/recruits',
   previousInfoSession: {
