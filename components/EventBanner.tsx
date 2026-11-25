@@ -12,8 +12,8 @@ interface EventBannerProps {
   eyebrow?: string
   /** 큰 제목. 줄을 나누려면 <br /> */
   title: ReactNode
-  /** 일시·장소·마감처럼 한눈에 봐야 할 사실 */
-  details: EventDetail[]
+  /** 일시·장소·마감처럼 한눈에 봐야 할 사실. 없으면 정보 칸을 그리지 않는다 */
+  details?: EventDetail[]
   /** 신청 버튼. 외부 주소면 새 탭으로 연다 */
   cta?: { label: string; href: string }
   /** 신청이 끝났을 때 버튼 자리에 보여 줄 문구. 있으면 cta 대신 이 문구를 버튼 모양 없이 보여 준다 */
@@ -26,7 +26,7 @@ interface EventBannerProps {
 export function EventBanner({
   eyebrow,
   title,
-  details,
+  details = [],
   cta,
   closed,
   image = '행성이-대표-주황-480.png', // 배너에선 최대 220px로 보여 원본(5611px, 425KB) 대신 480px 사본
@@ -39,16 +39,18 @@ export function EventBanner({
         {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
         <div className={styles.title}>{title}</div>
 
-        <dl className={styles.details}>
-          {details.map((d) => (
-            <div key={d.label} className={styles.detail}>
-              <dt>
-                <span aria-hidden="true">{d.icon}</span> {d.label}
-              </dt>
-              <dd>{d.value}</dd>
-            </div>
-          ))}
-        </dl>
+        {details.length > 0 && (
+          <dl className={styles.details}>
+            {details.map((d) => (
+              <div key={d.label} className={styles.detail}>
+                <dt>
+                  <span aria-hidden="true">{d.icon}</span> {d.label}
+                </dt>
+                <dd>{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         {closed ? (
           <p className={styles.closed}>{closed}</p>
